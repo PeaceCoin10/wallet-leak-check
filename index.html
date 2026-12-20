@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钱包泄露自查 · 无声攻击预警</title>
+<style>
+:root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a8;--line:#1b2330;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--acc:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;line-height:1.65}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+header b{font-size:16px}
+main{max-width:820px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:8px 0 6px}
+h2{font-size:16px;margin:26px 0 8px}
+p{color:#c9d4e0;font-size:14.5px}
+.small{color:var(--dim);font-size:13px}
+.card{background:#111722;border:1px solid var(--line);border-radius:12px;padding:16px 16px}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #263041;background:#0d131d;color:#e6edf3;font-size:15px;font-family:ui-monospace,Menlo,monospace}
+button{margin-top:10px;width:100%;padding:13px;border:0;border-radius:10px;background:var(--acc);color:#04121e;font-size:15px;font-weight:700;cursor:pointer}
+.result{margin-top:14px;padding:14px;border-radius:10px;font-size:14.5px;display:none;line-height:1.7}
+.result.bad{background:#2a1113;border:1px solid #5c1d22;color:#ffd9d9;display:block}
+.result.ok{background:#0f2318;border:1px solid #1d4d31;color:#c9f7d9;display:block}
+.result.wait{background:#1b1f27;border:1px solid #2a3140;color:#c9d4e0;display:block}
+ul{margin:6px 0 0;padding-left:20px;color:#c9d4e0;font-size:14px}
+li{margin:4px 0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #2a3446;color:#9fb0c6;margin-right:6px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:#7d8a9b;font-size:12.5px}
+</style></head><body>
+<header><b>钱包泄露自查</b><span class="small">Silent Stealer Watch</span></header>
+<main>
+<h1>你的钱包私钥，可能早就在公开泄露名单里</h1>
+<p>输入你的钱包地址，检查它是否出现在已公开泄露的私钥 / 助记词数据库中（15,342 个地址 + 33 个 TRON 地址）。检查完全在你的浏览器里完成，我们不会上传你的地址，也不会索要任何助记词。</p>
+
+<div class="card">
+  <input id="q" placeholder="0x… 或 T… 钱包地址" autocomplete="off" spellcheck="false">
+  <button id="go">检查</button>
+  <div id="res" class="result"></div>
+</div>
+
+<h2>这些数据是从哪来的？</h2>
+<ul>
+  <li><b>公开泄露私钥库</b>：多年间在网上流传的私钥/助记词被整理成 15,342 个地址，我们逐条在 EVM 六链 + TRON + BTC 上查了真实余额与权限。</li>
+  <li><b>GitHub 明文</b>：有人把私钥/助记词直接写在代码、README、.env 里并推到公开仓库。</li>
+  <li><b>iPhone 无声攻击（DarkSword / Coruna）</b>：2025 年起有定向攻击通过被挂马的网站 + Safari 零点击漏洞，读取 iPhone keychain 里的钱包助记词（coinbase / metamask / trustwallet / exodus 等），受害者在毫不知情的情况下被转空。受影响 iOS：Coruna 覆盖 15.x–17.2.1，DarkSword 覆盖 18.4–18.7。</li>
+</ul>
+
+<h2>如果你在名单里，请立刻这样做</h2>
+<ul>
+  <li>换一个<b>全新</b>的钱包（新助记词，最好在另一台干净设备上生成），把资产转过去；</li>
+  <li>旧助记词/私钥<b>永久废弃</b>，不要再往旧地址收款；</li>
+  <li>手机：升级到最新 iOS，检查 Safari 访问记录、描述文件、iCloud 备份、相册截图里是否存过助记词；</li>
+  <li>不要把助记词拍照、截图、存网盘，也不要在任何网页里输入。</li>
+</ul>
+
+<h2>我们为什么提醒你</h2>
+<p class="small">我们做的是公开数据 + 链上分析：不利用这些密钥，不转移任何资产。如果你确认被列在泄露名单里，并希望获得具体泄露来源与转移资产的安全建议，可通过下方联系方式联络（请勿发送助记词或私钥）。</p>
+
+<footer>
+  数据口径：15,342 个 EVM 地址（已收 15,342 条泄露私钥派生）、33 个 TRON 地址（私钥已泄露、且均已被他人改 owner 接管）、GitHub 明文命中若干。链上核查：Ethereum / Base / BNB / Polygon / Arbitrum / Optimism / TRON / BTC。<br>
+  本页仅做公开泄露自查，不存储输入的数据，不含任何攻击代码。
+</footer>
+</main>
+<script>
+(function(){
+  var HS=null, TRON=[];
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf), function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+  function loadHashes(){
+    if(HS) return Promise.resolve(HS);
+    return fetch('hashes.txt').then(function(r){return r.text()}).then(function(t){
+      HS={}; t.split('\n').forEach(function(x){ if(x) HS[x]=1 });
+      return HS;
+    });
+  }
+  function loadTron(){
+    if(TRON.length) return Promise.resolve(TRON);
+    return fetch('tron.txt').then(function(r){return r.text()}).then(function(t){
+      TRON=t.split('\n').filter(Boolean); return TRON;
+    }).catch(function(){return TRON});
+  }
+  function show(cls, html){ var r=document.getElementById('res'); r.className='result '+cls; r.innerHTML=html; }
+  document.getElementById('go').onclick=function(){
+    var v=(document.getElementById('q').value||'').trim().toLowerCase();
+    if(!v){ show('wait','请输入地址'); return; }
+    show('wait','检查中…');
+    if(v.charAt(0)==='t'){
+      loadTron().then(function(T){
+        if(T.indexOf(v)!==-1){ show('bad','<b>命中：TRON 泄露名单</b><br>这个地址的私钥已经公开泄露。链上记录显示它已经被别人改过权限接管。请不要再往这个地址收款，立刻换新助记词、新设备生成新钱包。'); }
+        else show('ok','该 TRON 地址不在我们的泄露名单里（33 条 TRON 命中已全部检查）。');
+      });
+      return;
+    }
+    if(v.indexOf('0x')!==0 || v.length!==42){ show('wait','0x 开头的以太坊地址应该是 42 位'); return; }
+    loadHashes().then(function(H){
+      crypto.subtle.digest('SHA-1', new TextEncoder().encode(v)).then(function(d){
+        var h=hex(d).slice(0,16);
+        if(H[h]) show('bad','<b>命中：这个地址在公开泄露名单里</b><br>它的私钥已经公开出现（被整理进泄露数据库）。我们不会动它，但其他人会。<br>立刻换钱包（新助记词、干净设备上生成）、旧地址永久停用。');
+        else show('ok','这个地址不在我们已收集的泄露名单里。<br><span class="small">注意：这只说明我们没查到它，不代表绝对安全。</span>');
+      });
+    });
+  };
+  // preload
+  loadHashes().catch(function(){});
+  loadTron().catch(function(){});
+})();
+</script></body></html>
