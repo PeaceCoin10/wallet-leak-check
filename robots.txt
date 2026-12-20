@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peacecoin10.github.io/wallet-leak-check/sitemap.xml
