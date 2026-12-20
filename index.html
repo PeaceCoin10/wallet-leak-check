@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>钱包私钥泄露自查 | 你的助记词/私钥是否已泄露 · Leaked Wallet Key Check</title>
-<meta name="description" content="免费自查：输入以太坊/TRON 钱包地址，检查它是否出现在公开泄露的私钥、助记词数据库或 GitHub 明文泄露中。15,342 个 EVM 地址 + 33 个 TRON 地址 + GitHub 命中。纯浏览器本地比对，不上传地址、不索要助记词。iPhone 无声攻击（DarkSword 18.4-18.7 / Coruna 15.x-17.2.1）取证提醒。">
-<meta name="keywords" content="钱包私钥泄露,助记词泄露,私钥泄露查询,钱包地址自查,助记词泄露检查,leaked private key,leaked mnemonic,wallet leak check,以太坊私钥泄露,TRON 私钥泄露,DarkSword,Coruna,keychain 助记词,iPhone 钱包被盗">
+<meta name="description" content="免费自查：输入以太坊/TRON 钱包地址，检查它是否出现在公开泄露的私钥、助记词数据库或 GitHub 明文泄露中。15,342 个 EVM 地址 + 33 个 TRON 地址 + GitHub 命中。纯浏览器本地比对，不上传地址、不索要助记词。iPhone 无声攻击（DarkSword 18.4-18.7.2 / Coruna 13.0-17.2.1）自查：iOS 版本判断 + C2 域名屏蔽清单 + 残留文件取证 + 钱包关键词 78 项。">
+<meta name="keywords" content="钱包私钥泄露,助记词泄露,私钥泄露查询,钱包地址自查,助记词泄露检查,leaked private key,leaked mnemonic,wallet leak check,以太坊私钥泄露,TRON 私钥泄露,DarkSword,Coruna,keychain 助记词,iPhone 钱包被盗,iOS 版本自查,keychain dump">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="PeaceCoin10">
 <link rel="canonical" href="https://peacecoin10.github.io/wallet-leak-check/">
@@ -59,6 +59,34 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:#
   <li><b>iPhone 无声攻击（DarkSword / Coruna）</b>：2025 年起有定向攻击通过被挂马的网站 + Safari 零点击漏洞，读取 iPhone keychain 里的钱包助记词（coinbase / metamask / trustwallet / exodus 等），受害者在毫不知情的情况下被转空。受影响 iOS：Coruna 覆盖 15.x–17.2.1，DarkSword 覆盖 18.4–18.7。</li>
 </ul>
 
+
+<h2>iPhone 用户：先查你的 iOS 版本在不在攻击范围内</h2>
+<div class="card">
+  <label class="small" for="iosv">iOS 版本（设置 → 通用 → 关于本机 → iOS 版本）</label>
+  <input id="iosv" placeholder="例如 18.6.2 或 17.2" autocomplete="off" spellcheck="false">
+  <button id="iosgo">检查 iOS 版本</button>
+  <div id="iosres" class="result"></div>
+</div>
+<p class="small">公开报告里的两条链：<b>Coruna</b> 覆盖 iOS 13.0 – 17.2.1（入口 group.html）；<b>DarkSword</b> 覆盖 iOS 18.4 – 18.7.2（入口 rce_loader.js，按 18.4/18.6/18.7 分发 worker）。18.7.3 及之后的更新修补了链里的 6 个 CVE。受攻击不需要点「同意」、不需要装 App、不需要输入助记词：Safari 打开被挂了隐藏 iframe 的正常网站就可能中招，随后设备 Keychain 里钱包 App 的助记词/私钥被导出上传，地址在几分钟内被清空。</p>
+
+<h2>已经被打了？网络侧和主机侧的残留痕迹</h2>
+<ul>
+  <li><b>要屏蔽的域名（路由器/DNS/广告过滤器加黑名单，也可以对照 Safari 历史）</b>：<span class="tag">static.cdncounter.net</span><span class="tag">cdncounter.net</span><span class="tag">cdn.cdncounter.net</span><span class="tag">count.cdncounter.net</span><span class="tag">sqwas.shapelie.com</span><span class="tag">ccsigen321qc.com</span><span class="tag">vrgrt4t33.com</span><span class="tag">snapshare.chat</span><span class="tag">sahibndn.io</span><span class="tag">e5.malaymoil.com</span></li>
+  <li><b>已知 C2 IP</b>：62.72.21.10、72.60.98.48、141.105.130.237（端口 8881/8882，上传路径 <code>POST /stats</code> 和 <code>/upload</code>，请求头带 <code>X-Device-UUID</code>）。</li>
+  <li><b>被挂马的水坑站（正常站，不要当成攻击者域名）</b>：novosti.dn.ua、7aac.gov.ua。</li>
+  <li><b>设备残留文件（需要做备份取证，普通用户看不到 /private/var 目录）</b>：<code>/private/var/tmp/keychain-2.db</code>、<code>/tmp/keychain-2.db</code>、<code>/private/var/tmp/persona.kb</code>、<code>/private/var/tmp/usersession.kb</code>、<code>/private/var/tmp/System.keybag</code>、<code>/private/var/tmp/Backup.keybag</code>、<code>/private/var/tmp/device.kb</code>、<code>/private/var/tmp/wifi_passwords.txt</code>、<code>/private/var/tmp/icloud_dump/</code>、<code>/private/var/mobile/Media/PostLogs.txt</code>。</li>
+  <li><b>进程/系统日志特征（越狱或取证日志里查）</b>：configd / wifid / securityd / UserEventAgent / SpringBoard 里出现 JavaScriptCore 或 JSContext；WebContent 加载 TextToSpeech.framework；launchd 为 <code>/private/var/Keychains/</code> 或 <code>/private/var/keybags/</code> 签发 sandbox extension；非 ping6 进程开 ICMPv6 raw socket（ICMP6_FILTER）；<code>/private/var/tmp/c2_ipc</code> 创建被拒。</li>
+  <li>完整机器可读清单：<a href="iocs.json" style="color:#38bdf8">iocs.json</a>（域名 / IP / 文件路径 / 模块文件名 / 哈希 / 钱包匹配词表）。</li>
+</ul>
+
+<h2>被打了怎么办</h2>
+<ul>
+  <li>先断网、不要再在这台手机上打开钱包 App；在<b>另一台干净设备</b>上生成全新助记词的新钱包，把资产转过去；如果地址已经被清空，保留截图与交易哈希。</li>
+  <li>手机升级到最新 iOS（≥18.7.3 / 26.1），重启；检查设置里是否有不认识的描述文件、Safari 扩展。</li>
+  <li>改掉 iCloud 密码与其他账号密码（keychain 里不止钱包助记词，还有 iCloud token、WiFi 密码）。</li>
+  <li>旧助记词永久废弃；不要在任何网页输入助记词，不要截图存相册/网盘。</li>
+</ul>
+
 <h2>如果你在名单里，请立刻这样做</h2>
 <ul>
   <li>换一个<b>全新</b>的钱包（新助记词，最好在另一台干净设备上生成），把资产转过去；</li>
@@ -74,6 +102,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:#
   数据口径：15,342 个 EVM 地址（已收 15,342 条泄露私钥派生）、33 个 TRON 地址（私钥已泄露、且均已被他人改 owner 接管）、GitHub 明文命中若干。链上核查：Ethereum / Base / BNB / Polygon / Arbitrum / Optimism / TRON / BTC。<br>
   本页仅做公开泄露自查，不存储输入的数据，不含任何攻击代码。
 </footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DarkSword / Coruna 影响哪些 iOS 版本？","acceptedAnswer":{"@type":"Answer","text":"Coruna 覆盖 iOS 13.0–17.2.1；DarkSword 覆盖 iOS 18.4–18.7.2。18.7.3 及之后的更新修补了 6 个 CVE。"}},{"@type":"Question","name":"iPhone 中招后有什么痕迹？","acceptedAnswer":{"@type":"Answer","text":"残留文件包括 /private/var/tmp/keychain-2.db、/tmp/*.kb、/private/var/tmp/System.keybag、/private/var/tmp/wifi_passwords.txt、/private/var/mobile/Media/PostLogs.txt；网络侧有到 sqwas.shapelie.com:8881 的 POST /stats（带 X-Device-UUID）与 /upload，以及到 ccsigen321qc.com 的 /api/payload/get。"}},{"@type":"Question","name":"助记词会被 DarkSword 偷走吗？","acceptedAnswer":{"@type":"Answer","text":"会。链末段把 JavaScriptCore 注入 configd/wifid/securityd/UserEventAgent/SpringBoard，用 78 个钱包/交易所关键词匹配 Keychain 里的条目并复制 keychain-2.db 与 keybag，再通过 HTTPS POST 上传。"}}]}</script>
 </main>
 <script>
 (function(){
@@ -112,6 +141,19 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:#
         else show('ok','这个地址不在我们已收集的泄露名单里。<br><span class="small">注意：这只说明我们没查到它，不代表绝对安全。</span>');
       });
     });
+  };
+
+  function cmp(a,b){for(var i=0;i<3;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x-y;}return 0;}
+  function parseV(s){var m=(s||'').match(/(\d+)(?:\.(\d+))?(?:\.(\d+))?/);if(!m)return null;return [parseInt(m[1]),parseInt(m[2]||'0'),parseInt(m[3]||'0')];}
+  document.getElementById('iosgo').onclick=function(){
+    var r=document.getElementById('iosres'); var v=parseV(document.getElementById('iosv').value);
+    if(!v){r.className='result wait';r.textContent='请输入类似 18.6.2 的版本号';return;}
+    var coruna = cmp(v,[13,0,0])>=0 && cmp(v,[17,2,1])<=0;
+    var darksword = cmp(v,[18,4,0])>=0 && cmp(v,[18,7,2])<=0;
+    if(coruna){r.className='result bad';r.innerHTML='<b>在 Coruna 的覆盖范围（iOS 13.0–17.2.1）</b><br>受影响的 Safari/WebKit 链可从网页直接拿内核权限。请立刻升级 iOS，按上面第 5 步换新钱包。';}
+    else if(darksword){r.className='result bad';r.innerHTML='<b>在 DarkSword 的覆盖范围（iOS 18.4–18.7.2）</b><br>这是 2026 年被在野使用的那条链（6 个 CVE，含 3 个 0day）。请升级到 18.7.3+/26.1+，检查第 4 节的残留与域名，换新助记词。';}
+    else if(cmp(v,[18,7,3])>=0){r.className='result ok';r.innerHTML='这个版本号在公开报告的已修复区间（18.7.3+ / 26.x）。如果之前在旧版本被访问过可疑网站，仍然建议按第 4 节自查。';}
+    else {r.className='result wait';r.innerHTML='不在公开报告的 Coruna（13.0–17.2.1）或 DarkSword（18.4–18.7.2）区间。注意 18.0–18.3 不是这两条链的目标版本，但也建议升级到最新。';}
   };
   // preload
   loadHashes().catch(function(){});
