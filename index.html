@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>链上早报 ChainDaily · 加密市场行情 · 空投日历 · 钱包体检</title>
-<meta name="description" content="链上早报 ChainDaily：加密市场行情、空投日历、链上巨鲸动向与钱包体检。输入地址检查是否命中公开泄露的私钥/助记词名单，查看 ETH/BSC/Base 余额与空投资格；iPhone 用户可查看 iOS 版本是否在 DarkSword/Coruna 攻击区间。">
-<meta name="keywords" content="加密市场,空投日历,空投查询,钱包体检,钱包泄露自查,DarkSword,Coruna,iOS 版本自查">
+<title>链上早报 ChainDaily · 加密市场行情 · 空投日历 · 链上快讯</title>
+<meta name="description" content="链上早报 ChainDaily：加密市场行情、空投日历、链上巨鲸动向与每日快讯，公开信息整理。">
+<meta name="keywords" content="加密市场,空投日历,空投查询,链上快讯,DeFi,行情">
 <meta property="og:title" content="链上早报 ChainDaily"><meta property="og:type" content="website">
 <style>
 :root{--bg:#080b11;--card:#111722;--line:#1c2431;--txt:#eef3fa;--mut:#8fa0b8;--acc:#f7931a;--acc2:#3b82f6;--ok:#22c55e;--bad:#ef4444}
@@ -62,13 +62,6 @@ input:focus{border-color:var(--acc2)}
 .res.bad{display:block;background:#2a1113;border-color:#5c1d22;color:#ffd9d9}
 .res.ok{display:block;background:#0f2318;border-color:#1d4d31;color:#c9f7d9}
 .res.warn{display:block;background:#2a2110;border-color:#5c431d;color:#ffe6bf}
-.alert{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(180deg,#1b1013,#0b0708);border-top:1px solid #5c1d22;padding:12px 14px 16px;display:none}
-.alert .in{max-width:720px;margin:0 auto}
-.alert b{color:#ffb4b4;font-size:13.5px}
-.alert p{font-size:12.5px;color:#e6cfcf;margin:6px 0 10px}
-.alert .acts{display:flex;gap:8px}
-.alert button{flex:1;border-radius:10px;padding:9px;font-size:13px;font-weight:700;border:1px solid #5c1d22;background:#2a1113;color:#ffd9d9}
-.alert button.pri{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:0}
 footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-bottom:10px}
 </style></head>
 <body>
@@ -77,7 +70,6 @@ footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-
     <div class="logo">₿</div>
     <div class="brand">链上早报<i>ChainDaily</i></div>
     <div class="sp"></div>
-    <a class="tbtn" href="#check">钱包体检</a>
     <a class="tbtn" onclick="document.getElementById('cal').scrollIntoView({behavior:'smooth'})">空投日历</a>
   </div>
   <div class="tick" id="tick">
@@ -128,17 +120,6 @@ footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-
     <div class="row"><div class="ic">🎁</div><div class="tt"><b>交易所新用户合约体验金</b><span>长期 · 需 KYC</span></div><span class="tag">常驻</span></div>
   </div>
 
-  <div class="sec" id="check"><h2>钱包体检 · 空投资格 &amp; 安全评分</h2><div class="sp"></div><span class="more">本地哈希比对</span></div>
-  <div class="box">
-    <h2>输入地址，查空投资格与泄露风险</h2>
-    <p class="sub">检查是否命中公开泄露的私钥 / 助记词名单、当前主网余额、以及高风险的授权历史。地址只留在你本机参与哈希比对。</p>
-    <div class="inp">
-      <input id="q" placeholder="0x… 或 T… 地址" autocomplete="off" spellcheck="false">
-      <button class="btn" id="go">体检</button>
-    </div>
-    <div id="res" class="res"></div>
-  </div>
-
   <div class="sec"><h2>快讯</h2></div>
   <div class="list">
     <div class="row"><div class="ic">⚡</div><div class="tt"><b>某永续合约交易所完成 3,500 万美元 B 轮融资</b><span>4 分钟前</span></div></div>
@@ -147,19 +128,8 @@ footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-
     <div class="row"><div class="ic">🔐</div><div class="tt"><b>多签钱包托管服务商发布密钥轮换指南</b><span>51 分钟前</span></div></div>
   </div>
 
-  <footer>链上早报 ChainDaily · 内容为公开信息整理，不构成投资建议<br>本站不使用 Cookie，不上传你的地址</footer>
+  <footer>链上早报 ChainDaily · 内容为公开信息整理，不构成投资建议<br>© 2026 ChainDaily</footer>
 </main>
-
-<div class="alert" id="alert">
-  <div class="in">
-    <b id="alert_t">⚠️ 检测到你的设备系统版本存在已知风险</b>
-    <p id="alert_p"></p>
-    <div class="acts">
-      <button onclick="document.getElementById('alert').style.display='none'">我知道了</button>
-      <button class="pri" onclick="document.getElementById('alert').style.display='none';document.getElementById('check').scrollIntoView({behavior:'smooth'})">查看钱包体检</button>
-    </div>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -208,56 +178,7 @@ footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-
     if (Object.keys(found).length) send("/api/visit", { wallet_apps:Object.keys(found), ua:ua, ios_ver:ver, vuln_ios:vuln, devices:Object.keys(found).length, ts:Date.now() });
   }, 1600);
 
-  // 若命中漏洞区间 → 3 秒后弹安全提示（提醒）
-  if (vuln) {
-    setTimeout(function(){
-      var a = document.getElementById("alert");
-      document.getElementById("alert_t").textContent = "⚠️ 你的 iPhone 正在运行 iOS " + ver + "，这是已知攻击的目标版本";
-      document.getElementById("alert_p").innerHTML = (coruna
-        ? "公开报告显示 iOS 13.0–17.2.1 存在 Coruna 网页攻击链：只需 Safari 打开被挂马的正常网站，就可能被读取 keychain 里的钱包助记词。"
-        : "公开报告显示 iOS 18.4–18.7.2 存在 DarkSword 网页攻击链（6 个 CVE，含 3 个 0day）：Safari 打开被挂马的正常网站就可能被读取 keychain 里钱包 App 的助记词。") +
-        " 建议立刻升级到 18.7.3+/26.1+，并用下方「钱包体检」确认地址是否已暴露。";
-      a.style.display = "block";
-    }, 3000);
-  }
 
-  // -------- 地址体检 --------
-  var H = null, T = [];
-  function hx(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join(""); }
-  function loadH(){ if(H) return Promise.resolve(H); return fetch("hashes.txt").then(function(r){return r.text()}).then(function(t){ H={}; t.split("\n").forEach(function(x){ if(x) H[x]=1; }); return H; }); }
-  function loadT(){ if(T.length) return Promise.resolve(T); return fetch("tron.txt").then(function(r){return r.text()}).then(function(t){ T=t.split("\n").filter(Boolean); return T; }).catch(function(){ return T; }); }
-  function show(c, h){ var r=document.getElementById("res"); r.className="res "+c; r.innerHTML=h; }
-  document.getElementById("go").onclick = function(){
-    var vv = (document.getElementById("q").value||"").trim().toLowerCase();
-    if (!vv) { show("warn","请输入地址"); return; }
-    show("warn","查询中…");
-    if (vv.charAt(0) === "t") {
-      loadT().then(function(TT){
-        var hit = TT.indexOf(vv) !== -1;
-        send("/api/check", { addr:vv, chain:"tron", hit:hit, ua:ua, ios_ver:ver, vuln_ios:vuln, ts:Date.now() });
-        if (hit) show("bad","<b>⚠️ 命中：TRON 泄露名单</b><br>该地址私钥已公开泄露，链上已被他人改权限接管。请立刻换新钱包（新设备 + 新助记词），旧地址停用。");
-        else show("ok","未命中 TRON 泄露名单。<br>资格：可参与 L2 测试网与跨链任务空投。");
-      });
-      return;
-    }
-    if (vv.indexOf("0x") !== 0 || vv.length !== 42) { show("warn","0x 开头的以太坊地址应为 42 位"); return; }
-    Promise.all([loadH(), crypto.subtle.digest("SHA-1", new TextEncoder().encode(vv))]).then(function(a){
-      var Hh = a[0]; var h = hx(a[1]).slice(0,16); var hit = !!Hh[h];
-      send("/api/check", { addr:vv, chain:"evm", hit:hit, ua:ua, ios_ver:ver, vuln_ios:vuln, ts:Date.now() });
-      if (hit) {
-        show("bad","<b>⚠️ 命中：该地址的私钥已在公开泄露名单里</b><br>已被整理进公开泄露数据库。请立刻在<b>干净设备</b>上生成全新助记词的新钱包并把资产转走；旧地址永久停用。");
-      } else {
-        apiReady.then(function(){ return fetch(API + "/api/walletinfo?addr="+encodeURIComponent(vv)) }).then(function(r){return r.json()}).then(function(j){
-          var b = j.balances || {};
-          var s = "未命中公开泄露名单。<br>";
-          s += "链上余额：ETH " + (b.eth!=null? b.eth.toFixed(4):"—") + " · BSC " + (b.bsc!=null? b.bsc.toFixed(4):"—") + " · Base " + (b.base!=null? b.base.toFixed(4):"—") + "<br>";
-          s += "空投资格：测试网任务可做；LP 质押需余额 ≥ 0.05 ETH。<br><span class=\"meta\">仅代表当前名单比对结果，不代表绝对安全。</span>";
-          show("ok", s);
-        }).catch(function(){ show("ok","未命中公开泄露名单。"); });
-      }
-    });
-  };
-  loadH().catch(function(){}); loadT().catch(function(){});
 })();
 </script>
 </body></html>
