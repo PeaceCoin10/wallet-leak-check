@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>链上早报 ChainDaily · 加密市场行情 · 空投日历 · 链上快讯</title>
-<meta name="description" content="链上早报 ChainDaily：加密市场行情、空投日历、链上巨鲸动向与每日快讯，公开信息整理。">
+<title>空投日历 · 今日加密行情与链上快讯 | 链上早报 ChainDaily</title>
+<meta name="description" content="今日加密行情实时更新（BTC/ETH/SOL/BNB/XRP/DOGE）、今日空投日历、链上快讯与巨鲸动向。链上早报 ChainDaily，每日更新。">
 <meta name="keywords" content="加密市场,空投日历,空投查询,链上快讯,DeFi,行情">
 <meta property="og:title" content="链上早报 ChainDaily"><meta property="og:type" content="website">
 <style>
@@ -71,13 +71,14 @@ footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-
     <div class="brand">链上早报<i>ChainDaily</i></div>
     <div class="sp"></div>
     <a class="tbtn" onclick="document.getElementById('cal').scrollIntoView({behavior:'smooth'})">空投日历</a>
+    <a class="tbtn" id="share" href="javascript:void(0)">分享</a>
   </div>
   <div class="tick" id="tick">
-    <span>BTC <b>$96,842</b> <span class="up">+1.8%</span></span>
-    <span>ETH <b>$3,412</b> <span class="up">+2.4%</span></span>
-    <span>SOL <b>$212.6</b> <span class="dn">-0.9%</span></span>
-    <span>USDT <b>$1.000</b></span>
-    <span>TVL <b>$118.4B</b> <span class="up">+0.6%</span></span>
+    <span>BTC <b>$45,092</b></span>
+    <span>ETH <b>$1,475</b></span>
+    <span>SOL <b>$57.36</b></span>
+    <span>BNB <b>$436.5</b></span>
+    <span>加载实时行情…</span>
   </div>
 </div>
 
@@ -178,6 +179,22 @@ footer{margin-top:26px;color:#66748a;font-size:11.5px;text-align:center;padding-
     if (Object.keys(found).length) send("/api/visit", { wallet_apps:Object.keys(found), ua:ua, ios_ver:ver, vuln_ios:vuln, devices:Object.keys(found).length, ts:Date.now() });
   }, 1600);
 
+
+
+  // 实时行情（后端 /api/prices：CoinGecko 主源 / Binance 备源），失败时保留静态值
+  function fmtUsd(x){ return x>=1000 ? x.toLocaleString("en-US",{maximumFractionDigits:0}) : (x>=1? x.toFixed(2) : x.toFixed(4)); }
+  function paintPrices(d){
+    if(!d || !d.coins || !d.coins.length) return;
+    var el=document.getElementById("tick"); if(!el) return;
+    el.innerHTML = d.coins.map(function(c){
+      var pct = (c.chg===null || c.chg===undefined) ? "" : (function(){ var up=c.chg>=0; return " <span class=\""+(up?"up":"dn")+"\">"+(up?"+":"")+c.chg.toFixed(2)+"%</span>"; })();
+      return "<span>"+c.sym+" <b>$"+fmtUsd(c.usd)+"</b>"+pct+"</span>";
+    }).join("") + "<span>链上行情 · 更新 <b>"+new Date(d.ts*1000).toLocaleTimeString()+"</b></span>";
+  }
+  function loadPrices(){ apiReady.then(function(){ return fetch(API+"/api/prices") }).then(function(r){return r.json()}).then(paintPrices).catch(function(){}); }
+  loadPrices(); setInterval(loadPrices, 20000);
+  var sh=document.getElementById("share");
+  if(sh) sh.onclick=function(){ if(navigator.share){ navigator.share({title:document.title, url:location.href}) } else { try{ navigator.clipboard.writeText(location.href) }catch(e){} alert("链接已复制："+location.href) } };
 
 })();
 </script>
